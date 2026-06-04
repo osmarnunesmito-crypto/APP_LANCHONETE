@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDV Lanchonete - Atendimento de Mesas & Comissões</title>
+    <style>
+        /* --- ESTILOS E PALETA DE CORES (AZUL ANIL, BRANCO E DOURADO) --- */
+        :root {
+            --azul-anil: #002060;
+            --azul-escuro: #001233;
+            --dourado: #D4AF37;
+            --dourado-hover: #FFD700;
+            --branco: #FFFFFF;
+            --cinza-claro: #F5F7FA;
+            --texto-escuro: #333333;
+            --verde-sucesso: #198754;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--cinza-claro);
+            color: var(--texto-escuro);
+            padding-bottom: 60px;
+        }
+
+        /* --- CABEÇALHO --- */
+        header {
+            background-color: var(--azul-anil);
+            color: var(--branco);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            border-bottom: 3px solid var(--dourado);
+        }
+
+        .header-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--branco);
+        }
+
+        .header-center {
+            font-size: 1.1rem;
+            color: var(--dourado);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .header-logo-box {
+            border: 2px solid var(--dourado);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* --- LAYOUT PRINCIPAL --- */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 900px) {
+            .container {
+                grid-template-columns: 1.2fr 0.8fr;
+            }
+        }
+
+        .card {
+            background: var(--branco);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 20px;
+            border-top: 4px solid var(--azul-anil);
+        }
+
+        .full-width-card {
+            grid-column: 1 / -1;
+        }
+
+        h2 {
+            color: var(--azul-anil);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            border-bottom: 2px solid var(--cinza-claro);
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* --- FORMULÁRIOS E INPUTS --- */
+        .grid-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--azul-anil);
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 0.95rem;
+            background-color: #fff;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--azul-anil);
+            box-shadow: 0 0 5px rgba(0,32,96,0.2);
+        }
+
+        input:disabled {
+            background-color: #e9ecef;
+            cursor: not-allowed;
+        }
+
+        /* --- SEÇÃO DE ADICIONAR ITEM --- */
+        .item-selection {
+            background-color: var(--cinza-claro);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            border-left: 4px solid var(--dourado);
+        }
+
+        /* --- BOTÕES --- */
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-gold {
+            background-color: var(--dourado);
+            color: var(--azul-escuro);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--dourado-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background-color: var(--azul-anil);
+            color: var(--branco);
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--azul-escuro);
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background-color: #0dcaf0;
+            color: #000;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* --- TABELAS --- */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+        }
+
+        th {
+            background-color: var(--azul-anil);
+            color: var(--branco);
+        }
+
+        .badge-itens {
+            background: #e2e8f0;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 2px;
+            color: #1a202c;
+        }
+
+        .total-box {
+            background-color: var(--azul-escuro);
+            color: var(--branco);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-box .price {
+            color: var(--dourado);
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        /* --- MODAL E QR CODE --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            border-top: 6px solid var(--dourado);
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            background: #eee;
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px dashed var(--azul-anil);
+            font-weight: bold;
+            color: var(--azul-anil);
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        .toast {
+            visibility: hidden;
+            min-width: 300px;
+            background-color: #198754;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            padding: 16px;
+            position: fixed;
+            z-index: 3000;
+            right: 30px;
+            top: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .toast.show {
+            visibility: visible;
+            animation: fadein 0.5s, fadeout 0.5s 2.5s;
+        }
+
+        /* --- DASHBOARDS PANEL --- */
+        .dashboard {
+            background-color: var(--azul-escuro);
+            color: var(--branco);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 1px solid var(--dourado);
+        }
+
+        .dashboard h3 {
+            color: var(--dourado);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+        }
+
+        .dash-item {
+            background-color: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 3px solid var(--dourado);
+        }
+
+        .dash-item.green-border {
+            border-left-color: var(--verde-sucesso);
+        }
+
+        .dash-item span {
+            font-size: 0.75rem;
+            display: block;
+            color: #ccc;
+        }
+
+        .dash-item main {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .btn-clear-dash {
+            background: transparent;
+            border: 1px solid #ff4d4d;
+            color: #ff4d4d;
+            padding: 3px 8px;
+            font-size: 0.7rem;
+            border-radius: 4px;
+            cursor: pointer;
+            float: right;
+        }
+
+        @keyframes fadein { from {right: 0; opacity: 0;} to {right: 30px; opacity: 1;} }
+        @keyframes fadeout { from {right: 30px; opacity: 1;} to {right: 0; opacity: 0;} }
+    </style>
+</head>
+<body>
+
+    <div id="toast" class="toast">Pedido enviado à Cozinha e ao Caixa!</div>
+
+    <header>
+        <div class="header-title">Sabor Pro PDV</div>
+        <div class="header-center">[Inserir Nome do Lanche]</div>
+        <div class="header-logo-box">Sua Logo Aqui</div>
+    </header>
+
+    <div class="container">
+        
+        <!-- FORMULÁRIO DE REGISTRO -->
+        <main class="card">
+            <h2>Novo Pedido <span id="display-data" style="font-size: 0.9rem; color: #666;"></span></h2>
+            <input type="hidden" id="editando-pedido-id" value="">
+            
+            <div class="grid-form">
+                <div class="form-group">
+                    <label for="cliente">Nome do Cliente</label>
+                    <input type="text" id="cliente" placeholder="Ex: João Silva">
+                </div>
+                <div class="form-group">
+                    <label for="atendente">Atendente</label>
+                    <select id="atendente">
+                        <option value="Mário Jorge">Mário Jorge</option>
+                        <option value="Andreia Medeiros">Andreia Medeiros</option>
+                        <option value="Júlio Cesar">Júlio Cesar</option>
+                        <option value="Renata Queiroz">Renata Queiroz</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tipo-atendimento">Tipo de Atendimento</label>
+                    <select id="tipo-atendimento" onchange="toggleMesa()">
+                        <option value="Consumo no Local">Consumo no Local</option>
+                        <option value="Delivery/Viagem">Delivery/Viagem</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="mesa">Nº da Mesa</label>
+                    <input type="number" id="mesa" min="1" placeholder="Ex: 05">
+                </div>
+            </div>
+
+            <!-- ENTRADA DE ITENS -->
+            <div class="item-selection">
+                <h3 style="font-size: 1rem; color: var(--azul-anil); margin-bottom: 10px;">Adicionar Itens ao Pedido</h3>
+                <div class="grid-form" style="grid-template-columns: 2fr 1fr 1fr;">
+                    <div class="form-group">
+                        <label for="item-cardapio">Item do Cardápio</label>
+                        <select id="item-cardapio">
+                            <optgroup label="🍔 LANCHES REGIONAIS (AMAZONAS)">
+                                <option value="X-Caboquinho" data-preco="16.00">X-Caboquinho (Tucumã + Coalho) - R$ 16,00</option>
+                                <option value="X-Caboquinho Especial" data-preco="19.50">X-Caboquinho Esp. (Banana Frita) - R$ 19,50</option>
+                                <option value="Kikão Tradicional" data-preco="12.00">Kikão Tradicional - R$ 12,00</option>
+                                <option value="Kikão Duplo" data-preco="15.00">Kikão Duplo - R$ 15,00</option>
+                                <option value="X-Salada Tradicional" data-preco="18.00">X-Salada Tradicional - R$ 18,00</option>
+                                <option value="X-Burguer Artesanal" data-preco="25.00">X-Burguer Artesanal - R$ 25,00</option>
+                            </optgroup>
+                            <optgroup label="🍟 ACOMPANHAMENTOS">
+                                <option value="Batata Frita P" data-preco="10.00">Batata Frita Pequena - R$ 10,00</option>
+                                <option value="Batata Frita M" data-preco="15.00">Batata Frita Média - R$ 15,00</option>
+                                <option value="Batata Frita G" data-preco="22.00">Batata Frita Grande - R$ 22,00</option>
+                            </optgroup>
+                            <optgroup label="🥤 BEBIDAS NÃO ALCOÓLICAS">
+                                <option value="Refri Lata 350ml" data-preco="6.00">Refrigerante Lata 350ml - R$ 6,00</option>
+                                <option value="Refri 2 Litros" data-preco="13.00">Refrigerante 2L - R$ 13,00</option>
+                                <option value="Suco Regional 400ml" data-preco="9.00">Suco Regional 400ml - R$ 9,00</option>
+                            </optgroup>
+                            <optgroup label="🍺 ALCOÓLICAS & DRINKS">
+                                <option value="Cerveja Lata 350ml" data-preco="6.50">Cerveja Lata 350ml - R$ 6,50</option>
+                                <option value="Cerveja Lata 369ml" data-preco="8.00">Cerveja Lata 369ml - R$ 8,00</option>
+                                <option value="Cerveja Long Neck" data-preco="9.00">Cerveja Long Neck - R$ 9,00</option>
+                                <option value="Cerveja 600ml" data-preco="14.00">Cerveja Garrafa 600ml - R$ 14,00</option>
+                                <option value="Cerveja Litrão" data-preco="18.00">Cerveja Litrão - R$ 18,00</option>
+                                <option value="Dose de Whisky" data-preco="18.00">Dose de Whisky (8 anos) - R$ 18,00</option>
+                                <option value="Caipirinha Limão" data-preco="14.00">Caipirinha Limão - R$ 14,00</option>
+                                <option value="Caipirinha Regional" data-preco="16.00">Caipirinha Regional (Cupuaçu) - R$ 16,00</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantidade">Qtd</label>
+                        <input type="number" id="quantidade" min="1" value="1">
+                    </div>
+                    <div class="form-group" style="justify-content: flex-end;">
+                        <button type="button" class="btn btn-gold" onclick="adicionarItem()">Incluir</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- CARRINHO LATERAL -->
+        <aside style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="card">
+                <h2 id="titulo-carrinho">Itens do Pedido Ativo</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Qtd</th>
+                                <th>Total</th>
+                                <th style="text-align: center;">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-pedido"></tbody>
+                    </table>
+                </div>
+
+                <div class="total-box">
+                    <span>VALOR TOTAL:</span>
+                    <span class="price" id="total-geral">R$ 0,00</span>
+                </div>
+
+                <div class="form-group" style="margin-top: 15px;">
+                    <label for="forma-pagamento">Forma de Pagamento</label>
+                    <select id="forma-pagamento">
+                        <option value="PIX">PIX</option>
+                        <option value="Cartão Crédito">Cartão de Crédito</option>
+                        <option value="Cartão Débito">Cartão de Débito</option>
+                        <option value="Dinheiro">Dinheiro</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" id="btn-finalizar" onclick="fecharPedido()">Fechar Pedido e Enviar</button>
+            </div>
+
+            <!-- DASHBOARD FINANCEIRO GLOBAL -->
+            <div class="dashboard">
+                <h3>📊 Faturamento Geral do Dia</h3>
+                <div class="dash-grid" style="grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px;">
+                    <div class="dash-item" style="border-left-color: var(--dourado);">
+                        <span>Faturamento Bruto</span>
+                        <main id="dash-total" style="color: var(--dourado); font-size: 1.3rem;">R$ 0,00</main>
+                    </div>
+                    <div class="dash-item green-border">
+                        <span>Faturamento Líquido</span>
+                        <main id="dash-liquido" style="color: #28a745; font-size: 1.3rem;">R$ 0,00</main>
+                    </div>
+                </div>
+                <div class="dash-grid">
+                    <div class="dash-item">
+                        <span>Total PIX</span>
+                        <main id="dash-pix">R$ 0,00</main>
+                    </div>
+                    <div class="dash-item">
+                        <span>Total Cartões</span>
+                        <main id="dash-cartoes">R$ 0,00</main>
+                    </div>
+                    <div class="dash-item">
+                        <span>Dinheiro</span>
+                        <main id="dash-dinheiro">R$ 0,00</main>
+                    </div>
+                    <div class="dash-item" style="border-left-color: #e63946;">
+                        <span>Total Comissões</span>
+                        <main id="dash-comissao-total" style="color: #e63946;">R$ 0,00</main>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD EXCLUSIVO DE COMISSÕES DOS ATENDENTES -->
+            <div class="dashboard" style="background-color: #001a4d; border-color: var(--dourado);">
+                <h3>💰 Comissões Acumuladas (10%)</h3>
+                <div class="dash-grid">
+                    <div class="dash-item" style="border-left-color: #fff;">
+                        <span>Mário Jorge</span>
+                        <main id="comissao-mario" style="font-size: 1rem;">R$ 0,00</main>
+                    </div>
+                    <div class="dash-item" style="border-left-color: #fff;">
+                        <span>Andreia M.</span>
+                        <main id="comissao-andreia" style="font-size: 1rem;">R$ 0,00</main>
+                    </div>
+                    <div class="dash-item" style="border-left-color: #fff;">
+                        <span>Júlio Cesar</span>
+                        <main id="comissao-julio" style="font-size: 1rem;">R$ 0,00</main>
+                    </div>
+                    <div class="dash-item" style="border-left-color: #fff;">
+                        <span>Renata Q.</span>
+                        <main id="comissao-renata" style="font-size: 1rem;">R$ 0,00</main>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- SEÇÃO DE MONITORAMENTO DE PEDIDOS -->
+        <section class="card full-width-card" style="margin-top: 10px;">
+            <h2>📋 Gerenciamento Geral de Atendimentos (Pedidos Concluídos)
+                <button class="btn-clear-dash" onclick="limparHistoricoGeral()">Zerar Histórico do Dia</button>
+            </h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;">Hora</th>
+                            <th>Mesa/Tipo</th>
+                            <th>Cliente</th>
+                            <th>Atendente</th>
+                            <th>Itens Solicitados (Qtd × Unitário = Total)</th>
+                            <th style="width: 110px;">Total Pedido</th>
+                            <th style="width: 110px;">Comissão (10%)</th>
+                            <th style="width: 100px;">Pagamento</th>
+                            <th style="text-align: center; width: 140px;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historico-pedidos-geral"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- MODAL -->
+    <div id="modal-fechamento" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-titulo" style="color: var(--azul-anil);">Pedido Finalizado!</h3>
+            <p id="modal-info" style="margin: 10px 0; font-size: 0.95rem;"></p>
+            <div id="qr-area">
+                <p style="font-size: 0.85rem; font-weight: bold;">Escaneie para pagar via PIX</p>
+                <div class="qr-placeholder" id="qr-code">QR CODE PIX</div>
+            </div>
+            <button class="btn btn-primary" style="margin-top: 10px;" onclick="fecharModal()">Concluir Atendimento</button>
+        </div>
+    </div>
+
+    <script>
+        let pedidoAtual = [];
+        let historicoPedidos = [];
+
+        window.onload = function() {
+            definirDataAtual();
+            carregarDadosDoLocalStorage();
+        };
+
+        function definirDataAtual() {
+            const agora = new Date();
+            document.getElementById('display-data').innerText = agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+        }
+
+        function toggleMesa() {
+            const tipo = document.getElementById('tipo-atendimento').value;
+            const campoMesa = document.getElementById('mesa');
+            if (tipo === 'Delivery/Viagem') {
+                campoMesa.value = '';
+                campoMesa.disabled = true;
+            } else {
+                campoMesa.disabled = false;
+            }
+        }
+
+        function adicionarItem() {
+            const select = document.getElementById('item-cardapio');
+            const nomeItem = select.value;
+            const precoItem = parseFloat(select.options[select.selectedIndex].getAttribute('data-preco'));
+            const qtd = parseInt(document.getElementById('quantidade').value);
+
+            if (!qtd || qtd <= 0) {
+                alert('Insira uma quantidade válida!');
+                return;
+            }
+
+            const itemExistente = pedidoAtual.find(item => item.nome === nomeItem);
+
+            if (itemExistente) {
+                itemExistente.quantidade += qtd;
+                itemExistente.totalItem = itemExistente.quantidade * itemExistente.preco;
+            } else {
+                pedidoAtual.push({
+                    nome: nomeItem,
+                    preco: precoItem,
+                    quantidade: qtd,
+                    totalItem: precoItem * qtd
+                });
+            }
+
+            document.getElementById('quantidade').value = 1;
+            renderizarPedido();
+        }
+
+        function renderizarPedido() {
+            const tbody = document.getElementById('lista-pedido');
+            tbody.innerHTML = '';
+            let totalGeral = 0;
+
+            pedidoAtual.forEach((item, index) => {
+                totalGeral += item.totalItem;
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${item.nome}</strong></td>
+                        <td>${item.quantidade}x</td>
+                        <td>R$ ${item.totalItem.toFixed(2).replace('.', ',')}</td>
+                        <td style="text-align: center;">
+                            <button class="btn-edit" onclick="editarQuantidade(${index})">✏️</button>
+                            <button class="btn-danger" onclick="removerItem(${index})">🗑️</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('total-geral').innerText = `R$ ${totalGeral.toFixed(2).replace('.', ',')}`;
+        }
+
+        function editarQuantidade(index) {
+            const novaQtd = prompt(`Alterar quantidade de ${pedidoAtual[index].nome}:`, pedidoAtual[index].quantidade);
+            const qtdInt = parseInt(novaQtd);
+            if (qtdInt && qtdInt > 0) {
+                pedidoAtual[index].quantidade = qtdInt;
+                pedidoAtual[index].totalItem = pedidoAtual[index].preco * qtdInt;
+                renderizarPedido();
+            }
+        }
+
+        // Remove item do carrinho
+        function removerItem(index) {
+            pedidoAtual.splice(index, 1);
+            renderizarPedido();
+        }
+
+        // FECHAR PEDIDO COM CÁLCULO DE COMISSÃO
+        function fecharPedido() {
+            if (pedidoAtual.length === 0) {
+                alert('Adicione itens antes de fechar o pedido!');
+                return;
+            }
+
+            const cliente = document.getElementById('cliente').value.trim() || 'Consumidor';
+            const atendente = document.getElementById('atendente').value;
+            const formaPagto = document.getElementById('forma-pagamento').value;
+            const tipoAtend = document.getElementById('tipo-atendimento').value;
+            const mesa = document.getElementById('mesa').value;
+            const idEdicao = document.getElementById('editando-pedido-id').value;
+
+            if (tipoAtend === 'Consumo no Local' && !mesa) {
+                alert('Informe a mesa de atendimento.');
+                return;
+            }
+
+            const valorFinal = pedidoAtual.reduce((acc, item) => acc + item.totalItem, 0);
+            const comissaoPedido = valorFinal * 0.10; // Calcula exatos 10% de comissão
+            const horaAtual = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+
+            if (idEdicao !== "") {
+                // Atualização em modo Edição
+                const index = historicoPedidos.findIndex(p => p.id == idEdicao);
+                if (index !== -1) {
+                    historicoPedidos[index].cliente = cliente;
+                    historicoPedidos[index].atendente = atendente;
+                    historicoPedidos[index].formaPagto = formaPagto;
+                    historicoPedidos[index].tipoAtend = tipoAtend;
+                    historicoPedidos[index].mesa = mesa;
+                    historicoPedidos[index].itens = [...pedidoAtual];
+                    historicoPedidos[index].total = valorFinal;
+                    historicoPedidos[index].comissao = comissaoPedido;
+                }
+                document.getElementById('editando-pedido-id').value = "";
+                document.getElementById('titulo-carrinho').innerText = "Itens do Pedido Ativo";
+                document.getElementById('btn-finalizar').innerText = "Fechar Pedido e Enviar";
+            } else {
+                // Geração de Novo Pedido
+                const novoPedido = {
+                    id: Date.now(),
+                    hora: horaAtual,
+                    cliente: cliente,
+                    atendente: atendente,
+                    formaPagto: formaPagto,
+                    tipoAtend: tipoAtend,
+                    mesa: mesa,
+                    itens: [...pedidoAtual],
+                    total: valorFinal,
+                    comissao: comissaoPedido
+                };
+                historicoPedidos.push(novoPedido);
+            }
+
+            salvarDadosNoLocalStorage();
+            recalcularTodoODashboard();
+            renderizarHistoricoGeral();
+            mostrarToast();
+
+            // Configuração do Modal
+            document.getElementById('modal-info').innerHTML = `
+                <strong>Cliente:</strong> ${cliente} | <strong>Atendente:</strong> ${atendente}<br>
+                <strong>Total Pedido:</strong> R$ ${valorFinal.toFixed(2).replace('.', ',')}<br>
+                <strong>Comissão (10%):</strong> R$ ${comissaoPedido.toFixed(2).replace('.', ',')}
+            `;
+            const qrArea = document.getElementById('qr-area');
+            if (formaPagto === 'PIX') {
+                qrArea.style.display = 'block';
+                document.getElementById('qr-code').innerText = `QR CODE PIX\nR$ ${valorFinal.toFixed(2)}`;
+            } else {
+                qrArea.style.display = 'none';
+            }
+            document.getElementById('modal-fechamento').style.display = 'flex';
+        }
+
+        function excluirPedidoDoHistorico(id) {
+            if (confirm('Deletar permanentemente este registro de venda do dia?')) {
+                historicoPedidos = historicoPedidos.filter(p => p.id !== id);
+                salvarDadosNoLocalStorage();
+                recalcularTodoODashboard();
+                renderizarHistoricoGeral();
+            }
+        }
+
+        function editarPedidoDoHistorico(id) {
+            const pedido = historicoPedidos.find(p => p.id === id);
+            if (!pedido) return;
+
+            document.getElementById('cliente').value = pedido.cliente;
+            document.getElementById('atendente').value = pedido.atendente;
+            document.getElementById('tipo-atendimento').value = pedido.tipoAtend;
+            toggleMesa();
+            document.getElementById('mesa').value = pedido.mesa;
+
+            pedidoAtual = [...pedido.itens];
+            renderizarPedido();
+
+            document.getElementById('editando-pedido-id').value = pedido.id;
+            document.getElementById('titulo-carrinho').innerText = "⚠️ Editando Pedido Salvo";
+            document.getElementById('btn-finalizar').innerText = "Salvar Alterações";
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderizarHistoricoGeral() {
+            const tbody = document.getElementById('historico-pedidos-geral');
+            tbody.innerHTML = '';
+
+            if(historicoPedidos.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#999; padding: 20px;">Nenhum pedido finalizado no turno corrente.</td></tr>`;
+                return;
+            }
+
+            [...historicoPedidos].reverse().forEach(p => {
+                let stringItens = p.itens.map(i => 
+                    `<span class="badge-itens">${i.quantidade}x ${i.nome} <small>(R$ ${i.preco.toFixed(2)})</small> = <strong>R$ ${i.totalItem.toFixed(2)}</strong></span>`
+                ).join(' ');
+
+                let local = p.tipoAtend === "Consumo no Local" ? `Mesa ${p.mesa}` : `🛵 Delivery`;
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${p.hora}</strong></td>
+                        <td><span style="color:var(--azul-anil); font-weight:600;">${local}</span></td>
+                        <td>${p.cliente}</td>
+                        <td><small>${p.atendente}</small></td>
+                        <td>${stringItens}</td>
+                        <td><strong>R$ ${p.total.toFixed(2).replace('.', ',')}</strong></td>
+                        <td style="color: #dc3545; font-weight: 500;">R$ ${p.comissao.toFixed(2).replace('.', ',')}</td>
+                        <td><span style="font-size:0.8rem; font-weight:bold; color: #2d3748">${p.formaPagto}</span></td>
+                        <td style="text-align: center;">
+                            <button class="btn-edit" onclick="editarPedidoDoHistorico(${p.id})">Editar</button>
+                            <button class="btn-danger" onclick="excluirPedidoDoHistorico(${p.id})">Excluir</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        // ATUALIZAÇÃO CENTRALIZADA DE TODOS OS DASHBOARDS (LÍQUIDO + COMISSÕES SEPARADAS)
+        function recalcularTodoODashboard() {
+            let bruto = 0, pix = 0, cartoes = 0, dinheiro = 0, comissaoTotal = 0;
+            
+            // Variáveis de controle por atendente
+            let comissoesAtendentes = {
+                "Mário Jorge": 0,
+                "Andreia Medeiros": 0,
+                "Júlio Cesar": 0,
+                "Renata Queiroz": 0
+            };
+
+            historicoPedidos.forEach(p => {
+                bruto += p.total;
+                comissaoTotal += p.comissao;
+                
+                if (p.formaPagto === 'PIX') pix += p.total;
+                else if (p.formaPagto === 'Dinheiro') dinheiro += p.total;
+                else cartoes += p.total;
+
+                // Atribui a comissão diretamente ao atendente correto
+                if (comissoesAtendentes.hasOwnProperty(p.atendente)) {
+                    comissoesAtendentes[p.atendente] += p.comissao;
+                }
+            });
+
+            // Lucro Líquido Real da Lanchonete (Bruto total menos comissões repassadas)
+            let liquido = bruto - comissaoTotal;
+
+            // Injeta dados no painel global
+            document.getElementById('dash-total').innerText = `R$ ${bruto.toFixed(2).replace('.', ',')}`;
+            document.getElementById('dash-liquido').innerText = `R$ ${liquido.toFixed(2).replace('.', ',')}`;
+            document.getElementById('dash-pix').innerText = `R$ ${pix.toFixed(2).replace('.', ',')}`;
+            document.getElementById('dash-cartoes').innerText = `R$ ${cartoes.toFixed(2).replace('.', ',')}`;
+            document.getElementById('dash-dinheiro').innerText = `R$ ${dinheiro.toFixed(2).replace('.', ',')}`;
+            document.getElementById('dash-comissao-total').innerText = `R$ ${comissaoTotal.toFixed(2).replace('.', ',')}`;
+
+            // Injeta dados no painel específico dos atendentes
+            document.getElementById('comissao-mario').innerText = `R$ ${comissoesAtendentes["Mário Jorge"].toFixed(2).replace('.', ',')}`;
+            document.getElementById('comissao-andreia').innerText = `R$ ${comissoesAtendentes["Andreia Medeiros"].toFixed(2).replace('.', ',')}`;
+            document.getElementById('comissao-julio').innerText = `R$ ${comissoesAtendentes["Júlio Cesar"].toFixed(2).replace('.', ',')}`;
+            document.getElementById('comissao-renata').innerText = `R$ ${comissoesAtendentes["Renata Queiroz"].toFixed(2).replace('.', ',')}`;
+        }
+
+        function salvarDadosNoLocalStorage() {
+            localStorage.setItem('historicoPedidosLanchoneteComissao', JSON.stringify(historicoPedidos));
+        }
+
+        function carregarDadosDoLocalStorage() {
+            historicoPedidos = JSON.parse(localStorage.getItem('historicoPedidosLanchoneteComissao')) || [];
+            recalcularTodoODashboard();
+            renderizarHistoricoGeral();
+        }
+
+        function limparHistoricoGeral() {
+            if (confirm('Deseja REALMENTE deletar todos os registros e zerar o balanço e comissões do dia?')) {
+                historicoPedidos = [];
+                salvarDadosNoLocalStorage();
+                recalcularTodoODashboard();
+                renderizarHistoricoGeral();
+            }
+        }
+
+        function mostrarToast() {
+            const toast = document.getElementById('toast');
+            toast.className = "toast show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+
+        function fecharModal() {
+            document.getElementById('modal-fechamento').style.display = 'none';
+            pedidoAtual = [];
+            renderizarPedido();
+            document.getElementById('cliente').value = '';
+            document.getElementById('mesa').value = '';
+            definirDataAtual();
+        }
+    </script>
+</body>
+</html>
